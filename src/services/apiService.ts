@@ -21,25 +21,24 @@ export const searchPlaces = async (params: SearchParams): Promise<Place[]> => {
       },
     });
 
-    console.log('API Response:', response.data); // Para debug
+    console.log('API Response:', response.data); //Debug
 
-    // La API puede devolver los datos directamente o dentro de response.data
     let data = response.data;
     
-    // Si la respuesta tiene una propiedad 'places' o 'results', úsala
+    //Propiedades de 'places' o 'results'
     if (data.places && Array.isArray(data.places)) {
       data = data.places;
     } else if (data.results && Array.isArray(data.results)) {
       data = data.results;
     }
 
-    // Verificar que sea un array
+    //Verifica que sea un array
     if (!Array.isArray(data)) {
       console.error('La respuesta no es un array:', data);
       return [];
     }
 
-    // Transformar datos del API al modelo Place
+    //Transformar datos del API al modelo Place
     return data.map((item: any, index: number) => ({
       id: item.id || item.place_id || `place_${index}`,
       name: item.name || 'Sin nombre',

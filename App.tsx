@@ -1,4 +1,4 @@
-import './polyfills';  // <-- AGREGAR ESTA LÍNEA AL INICIO
+import './polyfills';
 import React, { useEffect } from 'react';
 import { Provider } from 'react-redux';
 import { store } from './src/redux/store';
